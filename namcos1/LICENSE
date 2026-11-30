@@ -1,0 +1,97 @@
+The emulated board in this directory is built from these sources:
+
+  ns1.cpp, ns1.h, ns1_internal.h, ns1_port.h
+      After MAME's src/mame/namco/namcos1.cpp, namcos1_m.cpp and namcos1.h
+      (the CPUs' and the MCU's memory maps, the key chips, the sub and sound
+      CPUs' banks, the watchdog, the interrupts, the machine config; license
+      BSD-3-Clause, copyright-holders Ernesto Corvi) and
+      src/mame/namco/c117.cpp (the memory management unit; license
+      BSD-3-Clause, copyright-holders Alex W. Jackson). The four CPUs run in
+      slices of MAME's length; the skip of the CPUs' waiting loops and the
+      setting aside of a waiting CPU are new. Written for this project;
+      GNU General Public License v3.0 (see ../LICENSE).
+
+  ns1_video.c
+      After MAME's namcos1_v.cpp (license as namcos1.cpp),
+      src/mame/namco/namco_c123tmap.cpp (the six tile layers; license
+      BSD-3-Clause, copyright-holders David Haywood, Phil Stroffolino),
+      namco_c116.cpp (the palette and the clipping window; license
+      BSD-3-Clause, copyright-holders Alex W. Jackson) and
+      namcos1_sprite.cpp (the sprites with their priority and shadows;
+      license BSD-3-Clause, copyright-holders Manuel Abadia, Nicola
+      Salmoria, Ernesto Corvi). Written for this project; GNU General Public
+      License v3.0.
+
+  ns1_sound.c
+      The sound after MAME's namcos1.cpp (the mix, dac_gain_w) and
+      src/devices/sound/namco.cpp (the CUS30 waveform sound; license
+      BSD-3-Clause, copyright-holders Nicola Salmoria, Aaron Giles). Written
+      for this project; GNU General Public License v3.0.
+
+  ns1_load.c, ns1_sets.c
+      After MAME's namcos1.cpp (license as above): the ROM layouts, the sets
+      and their DIP switches. Written for this project; GNU General Public
+      License v3.0.
+
+  ns1_gen.h
+      The sets' files, generated from MAME's namcos1.cpp (license as above)
+      by ../tools/mkns1.py.
+
+  ns1_input.c, ns1_input.h
+      The controllers, from pico-toaplan's tp_input.c (from pico-robocop2's,
+      pico-salamander's and pico-1943's), with a third button; GNU General
+      Public License v3.0.
+
+  romload.c
+      The ROM set loader of pico-toaplan (from pico-system16, pico-tmnt,
+      pico-rastan, pico-1943, pico-galagino and pico-mooncresta), with a
+      report of its progress; GNU General Public License v3.0.
+
+  ym2151.c, ym2151.h
+      MAME's src/devices/sound/ym2151.cpp as of MAME 0.229 (license
+      GPL-2.0-or-later, copyright-holders Jarek Burczynski, Ernesto Corvi) in
+      plain C, from pico-cps1 (from pico-system16, pico-contra, pico-ddragon
+      and pico-salamander), its timers apart for a copy that keeps only them.
+
+  cpu/m6809.cpp, cpu/m6809.h, cpu/m6809.lst, cpu/base6x09.lst, cpu/m6809.hxx
+      MAME's Motorola 6809 core (src/devices/cpu/m6809; license BSD-3-Clause,
+      copyright-holders Nathan Woods) outside MAME's device framework, from
+      pico-contra (from pico-ddragon), with its polling loop detector.
+      m6809.hxx is generated from the two lists by MAME's tools/m6809make.py
+      (license BSD-3-Clause, copyright-holders Olivier Galibert).
+
+  cpu/m6809_fast.hxx, cpu/m6809_fast_decl.h
+      The same instructions, generated from the two lists by
+      ../tools/m6809fast.py: an instruction always run whole.
+
+  cpu/hd63701.cpp, cpu/hd63701.h, cpu/6800ops.hxx, cpu/hd63701_tables.h,
+  cpu/hd63701_switch.h
+      MAME's Motorola 6800/6801 core as the Hitachi HD63701V0
+      (src/devices/cpu/m6800: m6800.cpp, m6801.cpp, 6800ops.hxx; license
+      BSD-3-Clause, copyright-holders Aaron Giles) outside MAME's device
+      framework, from pico-bublbobl (from pico-ddragon). hd63701_switch.h is
+      the opcode table as a switch.
+
+The BSD-3-Clause licence of the MAME sources:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are met:
+  1. Redistributions of source code must retain the above copyright notice,
+     this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright notice,
+     this list of conditions and the following disclaimer in the documentation
+     and/or other materials provided with the distribution.
+  3. Neither the name of the copyright holder nor the names of its
+     contributors may be used to endorse or promote products derived from this
+     software without specific prior written permission.
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+  LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.

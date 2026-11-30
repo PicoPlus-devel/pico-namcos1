@@ -1,0 +1,13 @@
+# The pictures of the game carousel, one line per set in the order of
+# ns1_sets (namcos1/ns1.h): the title screen of each game, from the frames
+# tools/carousel_frames.sh takes. The frame is the picture alone, in the
+# host harness's default view: Splatterhouse's and Shadowland's 288x224, the
+# vertical games upright (224x288).
+#
+# name     frame                        x0  y0   x1   y1  [vertical]
+galaga88   galaga88/frame_00600.ppm      0   0  224  288  vertical
+pacmania   pacmania/frame_03300.ppm      0   0  224  288  vertical
+splatter   splatter/frame_00300.ppm      0   0  288  224
+dspirit    dspirit/frame_00300.ppm       0   0  224  288  vertical
+shadowld   shadowld/frame_00240.ppm      0   0  288  224
+dangseed   dangseed/frame_01140.ppm      0   0  224  288  vertical
