@@ -83,6 +83,25 @@ FRENS_ATTRACT_DIRS_PSRAM("/roms/arcade/GALAGA88|/roms/arcade/PACMANIA|/roms/arca
 // the middle of the canvas.
 #define DRAW_BAND 16
 
+#if FRENS_LCD
+// HDMI reads a row just after it has been drawn; the SPI LCD (FRENS_LCD) reads
+// the framebuffer at any moment, a column at a time. A band drawn straight into
+// the framebuffer, layer by layer, would show half drawn there (little blocks
+// without the layers in front), so on the LCD a band is drawn here and copied
+// into the framebuffer in whole rows.
+static uint16_t __attribute__((aligned(4))) bandBuf[DRAW_BAND * (NS1_PIC_W > NS1_PIC_H ? NS1_PIC_W : NS1_PIC_H)];
+// core1 (drawPicture) runs from RAM, as core0 may be writing flash; GCC would
+// make a copy loop a call to memcpy, which is in flash: volatile stops that.
+// dst and src 4-byte aligned, n even.
+static void __not_in_flash_func(copyRow)(uint16_t *dst, const uint16_t *src, int n)
+{
+    volatile uint32_t *d = (volatile uint32_t *)dst;
+    const uint32_t *s = (const uint32_t *)src;
+    for (int i = 0; i < n / 2; i++)
+        d[i] = s[i];
+}
+#endif
+
 #define SAMPLERATE 44100
 #define SAMPLES_PER_FRAME (SAMPLERATE / 60) // 735
 
@@ -180,7 +199,7 @@ static ns1_pads_t pads;
         [MOPT_FONT_COLOR] = 0,                                                            \
         [MOPT_FONT_BACK_COLOR] = 0,                                                       \
         [MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER,                                        \
-        [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8),                                \
+        [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19),             \
         [MOPT_DMG_PALETTE] = 0,            /* Game Boy */                                 \
         [MOPT_BORDER_MODE] = 0,            /* Game Boy */                                 \
         [MOPT_RAPID_FIRE_ON_A] = 1,        /* A: shoot right */                           \
@@ -1782,9 +1801,11 @@ static void drawFps()
 {
     char s[3] = {(char)('0' + (fps / 10) % 10), (char)('0' + fps % 10), 0};
     screenText(0, 0, s, rgb(255, 255, 255), rgb(0, 0, 0));
+#if FRENS_HDMI // the LCD (FRENS_LCD) has no resyncs
     const int n = get_video_output_resync_count();
     char r[3] = {'R', (char)(n < 10 ? '0' + n : '+'), 0};
     screenText(0, 1, r, rgb(255, 255, 255), rgb(0, 0, 0));
+#endif
 }
 
 // core1: the picture handed over, band by band, each before the display
@@ -1799,7 +1820,13 @@ static void __not_in_flash_func(drawPicture)()
         drawLate = drawLate + 1;
     for (int y = 0; y < picH; y += DRAW_BAND)
     {
+#if FRENS_LCD
+        ns1_render_rows(drawBuf, bandBuf, picW, y, y + DRAW_BAND);
+        for (int i = 0; i < DRAW_BAND && y + i < picH; i++)
+            copyRow(fbLine(picY + y + i) + picX, bandBuf + i * picW, picW);
+#else
         ns1_render_rows(drawBuf, fbLine(picY + y) + picX, fbWidth, y, y + DRAW_BAND);
+#endif
         if (time_us_32() - frameStartUs > rowSentUs(y))
             drawTorn = drawTorn + 1;
         if (y == 0 && drawShowFps)
