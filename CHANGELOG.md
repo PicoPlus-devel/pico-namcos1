@@ -17,6 +17,7 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 
 - **Adafruit Fruit Jam Touch Deck.** The games now run on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. *Tate mode* works with the Fruit Jam turned on its side. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-namcos1#fruit-jam-touch-deck) in the readme.
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
+- **Button layout.** A NES controller now plays button 1 with B and button 2 with A. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, plays button 1 with the bottom button and button 2 with the right one. SNES plays button 1 with Y and button 2 with B. Rapid fire follows button 1 and is now called *Rapid Fire on B*.
 
 ## v0.1
 

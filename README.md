@@ -221,9 +221,10 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 
 | Controller | What works |
 | --- | --- |
-| USB gamepad (XInput, DualShock 4 / DualSense, generic HID, 8BitDo) | Everything. Buttons are read by position; see [In-game controls](#in-game-controls). |
-| USB keyboard | Everything: the arrow keys move, **X** or **V** is button 1, **Z** or **C** is button 2, **S** is Start and **A** is Coin. In the menus, Enter selects and Esc goes back. |
-| NES or SNES controller on the GPIO port | Everything; button 3 needs the shoulder buttons of a SNES controller. |
+| USB gamepad (XInput, DualShock 4 / DualSense, generic HID, 8BitDo) | Everything. The *Button Layout* setting chooses the buttons; see [In-game controls](#in-game-controls). |
+| USB keyboard | Everything: the arrow keys move, **Z** or **V** is button 1, **X** or **C** is button 2, **S** is Start and **A** is Coin. In the menus, Enter selects and Esc goes back. |
+| SNES controller on the GPIO port | Everything; button 3 needs the shoulder buttons. |
+| NES controller (USB or GPIO port) | Everything: **B** is button 1 and **A** is button 2. |
 | Wii Classic / SNES-Classic-mini pad (I2C port) | Everything, with the same button labels as the SNES controller. Player 1 only. |
 
 The first USB controller or keyboard, the controller on the first GPIO port and the Wii Classic controller are combined into player 1; the second USB controller and the controller on the second GPIO port into player 2.
@@ -232,13 +233,20 @@ The first USB controller or keyboard, the controller on the first GPIO port and 
 
 ## In-game controls
 
-The board has an eight-way joystick and three buttons for each player; the games use one or two of them. Galaga '88 fires with button 1, Pac-Mania jumps with it, and Dangerous Seed fires with it. Splatterhouse attacks with button 1 and jumps with button 2, Shadowland shoots with button 1 and jumps with button 2, and Dragon Spirit breathes fire at the enemies in the air with button 1 and bombs those on the ground with button 2. Button 1 is on the right and left face buttons of a controller, button 2 on the bottom and top ones, and button 3 on the shoulder buttons.
+The board has an eight-way joystick and three buttons for each player; the games use one or two of them. Galaga '88 fires with button 1, Pac-Mania jumps with it, and Dangerous Seed fires with it. Splatterhouse attacks with button 1 and jumps with button 2, Shadowland shoots with button 1 and jumps with button 2, and Dragon Spirit breathes fire at the enemies in the air with button 1 and bombs those on the ground with button 2. Button 3 is on the shoulder buttons.
+
+On a NES controller, **B** is button 1 and **A** is button 2. On a controller with four face buttons (SNES, Xbox, PlayStation, Wii Classic), the *Button Layout* setting in the settings menu chooses the buttons, as in pico-infonesPlus. **NES**, the default, uses them as a NES controller: the bottom button is button 1 and the right one button 2; the left button is also button 1 and the top one also button 2. **SNES** uses them as SNES games do: the left button is button 1 and the bottom one button 2; the right button is also button 1 and the top one also button 2. All arcade games share the setting.
+
+| Action | NES controller | Button Layout SNES | Button Layout NES | Keyboard |
+| --- | --- | --- | --- | --- |
+| Button 1 | B | Y or A | B or Y | Z or V |
+| Button 2 | A | B or X | A or X | X or C |
+
+The two layout columns name the buttons as on a SNES controller. On an Xbox pad, SNES Y, B, A and X are X, A, B and Y; on a PlayStation pad they are Square, Cross, Circle and Triangle.
 
 | Action | SNES / Wii Classic | Xbox pad | PlayStation pad | Keyboard |
 | --- | --- | --- | --- | --- |
 | Move | D-pad | D-pad | D-pad | Arrow keys |
-| Button 1 | A or Y | B or X | Circle or Square | X or V |
-| Button 2 | B or X | A or Y | Cross or Triangle | Z or C |
 | Button 3 | L or R | LB or RB | L1 or R1 | - |
 | 1 player start | Start | Menu | Options | S |
 | 2 player start | Start on the second controller | Menu on the second controller | Options on the second controller | - |
@@ -246,9 +254,9 @@ The board has an eight-way joystick and three buttons for each player; the games
 | Frame rate display on/off | Start + A | Menu + B | Options + Circle | S + X |
 | Settings menu | Select + Start | View + Menu | Share + Options | A + S |
 
-A coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. Each controller's SELECT feeds its own coin slot. While START is held, A switches the frame rate display (in the top left corner of the screen) on or off. A has a rapid fire setting.
+A coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. Each controller's SELECT feeds its own coin slot. While START is held, A switches the frame rate display (in the top left corner of the screen) on or off. Button 1 has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button.
 
-**SELECT + START** opens the settings menu while the game keeps its state. It offers the screen mode (with or without scanlines) and the scanline type, *Tate mode* (the vertical games only), the frame rate display, audio on/off, rapid fire on A, the external audio output on boards that have one, the volume and the NeoPixel VU meter on the Fruit Jam, *Reset Game*, *Quit game* (back to the carousel, when more than one game is on the card), the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the overscan fix for the menus, the [DIP switches](#dip-switches) of the game and its *Test menu*. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are only applied when **SAVE** is selected.
+**SELECT + START** opens the settings menu while the game keeps its state. It offers the screen mode (with or without scanlines) and the scanline type, *Tate mode* (the vertical games only), the frame rate display, audio on/off, the button layout, rapid fire on B, the external audio output on boards that have one, the volume and the NeoPixel VU meter on the Fruit Jam, *Reset Game*, *Quit game* (back to the carousel, when more than one game is on the card), the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the overscan fix for the menus, the [DIP switches](#dip-switches) of the game and its *Test menu*. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are only applied when **SAVE** is selected.
 
 ### Tate mode
 
