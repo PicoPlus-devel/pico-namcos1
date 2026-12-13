@@ -17,10 +17,23 @@ void ns1_pads_reset(ns1_pads_t *s)
     s->wait_release = 1;
 }
 
-/* The cabinet's buttons by position (see ns1_input.h): button 1 on the
- * right and left face buttons, button 2 on the bottom and top, button 3 on
- * the shoulder buttons. */
-static uint32_t player(uint32_t pad, int rapid_a, int rapid_phase)
+uint32_t ns1_pads_roles(uint32_t pad, int snes_layout)
+{
+    if (snes_layout)
+        return pad;
+    uint32_t r = pad & ~(uint32_t)(NS1_PAD_A | NS1_PAD_B | NS1_PAD_Y);
+    if (pad & NS1_PAD_B)
+        r |= NS1_PAD_Y;
+    if (pad & NS1_PAD_A)
+        r |= NS1_PAD_B;
+    if (pad & NS1_PAD_Y)
+        r |= NS1_PAD_A;
+    return r;
+}
+
+/* One player's buttons by role (ns1_pads_roles()) to the cabinet's: button 1
+ * on Y and A, button 2 on B and X, button 3 on the shoulder buttons. */
+static uint32_t player(uint32_t pad, int rapid, int rapid_phase)
 {
     uint32_t in = 0;
     if (pad & NS1_PAD_RIGHT)
@@ -31,7 +44,7 @@ static uint32_t player(uint32_t pad, int rapid_a, int rapid_phase)
         in |= NS1_IN_DOWN;
     if (pad & NS1_PAD_UP)
         in |= NS1_IN_UP;
-    if (((pad & NS1_PAD_A) && (!rapid_a || rapid_phase)) || (pad & NS1_PAD_Y))
+    if (((pad & NS1_PAD_Y) && (!rapid || rapid_phase)) || (pad & NS1_PAD_A))
         in |= NS1_IN_B1;
     if (pad & (NS1_PAD_B | NS1_PAD_X))
         in |= NS1_IN_B2;
@@ -40,7 +53,8 @@ static uint32_t player(uint32_t pad, int rapid_a, int rapid_phase)
     return in;
 }
 
-uint32_t ns1_pads_map(ns1_pads_t *s, uint32_t p1, uint32_t p2, int rapid_a, int *settings, int *fps)
+uint32_t ns1_pads_map(ns1_pads_t *s, uint32_t p1, uint32_t p2, uint32_t g1, uint32_t g2, int rapid, int *settings,
+                      int *fps)
 {
     const uint32_t combo = NS1_PAD_SELECT | NS1_PAD_START;
     const uint32_t pushed = p1 & ~s->prev;
@@ -97,15 +111,18 @@ uint32_t ns1_pads_map(ns1_pads_t *s, uint32_t p1, uint32_t p2, int rapid_a, int 
     if (p1 & NS1_PAD_SELECT)
         return in; /* a modifier combination, not game input */
     if (p2 & NS1_PAD_SELECT)
-        p2 = 0; /* the same on the second controller */
+        p2 = g2 = 0; /* the same on the second controller */
 
     const int rapid_phase = (s->frame & 4) != 0;
     if ((p1 & NS1_PAD_START) && !(p1 & NS1_PAD_A))
         in |= NS1_IN_START1;
     if ((p2 & NS1_PAD_START) || (p1 & NS1_PAD_START2))
         in |= NS1_IN_START2;
-    /* while START is held, A toggles the frame rate rather than shoots */
-    in |= player((p1 & NS1_PAD_START) ? (p1 & ~(uint32_t)NS1_PAD_A) : p1, rapid_a, rapid_phase);
-    in |= NS1_IN_P2(player(p2, rapid_a, rapid_phase));
+    /* while START is held, A toggles the frame rate: the face buttons, which
+     * may play A on another role, do not play */
+    if (p1 & NS1_PAD_START)
+        g1 &= ~(uint32_t)(NS1_PAD_A | NS1_PAD_B | NS1_PAD_X | NS1_PAD_Y);
+    in |= player(g1, rapid, rapid_phase);
+    in |= NS1_IN_P2(player(g2, rapid, rapid_phase));
     return in;
 }
