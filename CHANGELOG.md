@@ -19,6 +19,7 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - **Button layout.** A NES controller now plays button 1 with B and button 2 with A. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, plays button 1 with the bottom button and button 2 with the right one. SNES plays button 1 with Y and button 2 with B. Rapid fire follows button 1 and is now called *Rapid Fire on B*.
 - **Game list.** Holding UP or DOWN for 1.5 seconds scrolls fast through the games until the button is released; LEFT and RIGHT do the same three games at a time.
+- **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 
 ## v0.1
 
