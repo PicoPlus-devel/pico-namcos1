@@ -176,7 +176,8 @@ typedef uint64_t ns1_files_t;
 ns1_files_t ns1_variant_files(ns1_set_id_t set, int v);
 int ns1_variant_found(ns1_set_id_t set, ns1_files_t found);
 int ns1_variant_nearest(ns1_set_id_t set, ns1_files_t found);
-/* The files of the set in dir (its zips or the files themselves). */
+/* The files of the set in dir (its zips or the files themselves, by name and
+ * size; their CRCs are checked when they are loaded). */
 ns1_files_t ns1_probe(ns1_set_id_t set, const ns1_io_t *io, const char *dir);
 
 /* What the machine runs from, built by ns1_load in memory from alloc. */

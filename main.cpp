@@ -109,8 +109,14 @@ static void __not_in_flash_func(copyRow)(uint16_t *dst, const uint16_t *src, int
 #define SAVEDIR GAMESAVEDIR "/NAMCOS1" // the game chosen last and the DIP switches
 #define LASTSET_FILE SAVEDIR "/LASTSET.TXT"
 
-// The menu of sets starts the one selected after this long without input.
+// The carousel never starts a game by itself (0), except in a build for timing
+// on the board (CMake NS1_FORCE_SET, NS1_TOUR): that one after ten seconds
+// without input.
+#if defined(NS1_FORCE_SET) || NS1_TOUR
 #define CHOOSER_TIMEOUT_FRAMES (10 * 60)
+#else
+#define CHOOSER_TIMEOUT_FRAMES 0
+#endif
 
 // 1: print the time spent per part of a frame over the serial console every
 // 5 seconds. For measuring a board.
