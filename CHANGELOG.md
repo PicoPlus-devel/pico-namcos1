@@ -34,6 +34,7 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 - *Dragon Spirit* flashes the whole screen with lightning in its opening scene. Because this can be harmful to people with photosensitive epilepsy, the flashes are off by default; the *Lightning* setting turns them on.
 - The games also run from [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader), including its attract mode.
 
+<a name="downloads___"></a>
 ## Downloads by configuration
 
 The ROM set installer for Windows: [updateAll.exe](https://github.com/PicoPlus-devel/pico-namcos1/releases/latest/download/updateAll.exe)
