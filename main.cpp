@@ -109,8 +109,14 @@ static void __not_in_flash_func(copyRow)(uint16_t *dst, const uint16_t *src, int
 #define SAVEDIR GAMESAVEDIR "/NAMCOS1" // the game chosen last and the DIP switches
 #define LASTSET_FILE SAVEDIR "/LASTSET.TXT"
 
-// The menu of sets starts the one selected after this long without input.
+// The carousel never starts a game by itself (0), except in a build for timing
+// on the board (CMake NS1_FORCE_SET, NS1_TOUR): that one after ten seconds
+// without input.
+#if defined(NS1_FORCE_SET) || NS1_TOUR
 #define CHOOSER_TIMEOUT_FRAMES (10 * 60)
+#else
+#define CHOOSER_TIMEOUT_FRAMES 0
+#endif
 
 // 1: print the time spent per part of a frame over the serial console every
 // 5 seconds. For measuring a board.
@@ -199,7 +205,7 @@ static ns1_pads_t pads;
         [MOPT_FONT_COLOR] = 0,                                                            \
         [MOPT_FONT_BACK_COLOR] = 0,                                                       \
         [MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER,                                        \
-        [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19),             \
+        [MOPT_VOLUME_CONTROL] = FRENS_VOLUME_CONTROL,                                     \
         [MOPT_DMG_PALETTE] = 0,            /* Game Boy */                                 \
         [MOPT_BORDER_MODE] = 0,            /* Game Boy */                                 \
         [MOPT_RAPID_FIRE_ON_A] = 0,                                                       \
@@ -2231,7 +2237,7 @@ static void processPerFrame()
         // committed values, so writing again can never persist a cancelled edit.
         FrensSettings::savesettings();
         scaleMode8_7_ = Frens::applyScreenMode(settings.screenMode);
-        EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+        Frens::setVolume(settings.volumeLevel);
 
         // Without a set there is nothing to return to. Reboot, so a set just
         // copied onto the card in USB drive mode is picked up.
@@ -2432,9 +2438,8 @@ int main()
     if (!g_available_screen_modes[static_cast<int>(settings.screenMode)])
         settings.screenMode = ScreenMode::NOSCANLINE_1_1;
     scaleMode8_7_ = Frens::applyScreenMode(settings.screenMode);
-    // Apply the saved DAC volume now; otherwise it only takes effect after the
-    // settings menu has been opened and closed. No-op without a TLV320.
-    EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+    // The saved volume, on the DAC or the PWM output (initAll() sets it as well).
+    Frens::setVolume(settings.volumeLevel);
 
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
     // after initAll(), so after the DAC: see wiipadPoll()
