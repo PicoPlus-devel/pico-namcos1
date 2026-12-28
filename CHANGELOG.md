@@ -1,6 +1,6 @@
 # pico-namcos1
 
-**v0.2** shortens the startup with unzipped ROM sets, adds support for the Adafruit Fruit Jam Touch Deck, a *Button Layout* setting and fast scrolling in the game list, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.3** adds a graphical menu, with a new look for the game list, settings that open over the running game, three color themes and a splash screen with a tune.
 
 An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania, Splatterhouse, Dragon Spirit, Shadowland and Dangerous Seed (Namco, 1987-1989), for RP2350 boards with HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
@@ -15,6 +15,17 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 
 # Changelog
 
+## v0.3
+
+- **Game list.** The list of games has a new look, with larger titles, a frame around the selected game and the number of games. A or Start starts a game, and Select now opens the settings, as in the other emulators. During a game, Select+Start still opens them. The screen shows the buttons with the names on your controller, such as O on a DualShock 4.
+- **Settings.** The settings open in a panel, and the game stays visible behind it. The DIP switches and other options of the game have a group of their own. The controller test and USB drive mode have a new look as well, and *System info* shows the version, the board and the free space.
+- **Themes.** Choose Dark, Light or NES grey with *Theme* in the settings menu.
+- **Splash screen.** A new splash screen, with a short 8-bit tune and a small firework. *Startup tune* in the settings menu turns it off.
+- **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the menu. It is off by default.
+- **Loading.** The screen shown while a game loads has a new look.
+
+See [Graphical menu](https://github.com/PicoPlus-devel/pico-namcos1#graphical-menu).
+
 ## v0.2
 
 - **Faster startup.** Unzipped ROM files on the SD card, as updateAll installs them, are no longer read in full at startup, so the list of games appears sooner.
@@ -24,15 +35,9 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 - **Game list.** Holding UP or DOWN for 1.5 seconds scrolls fast through the games until the button is released; LEFT and RIGHT do the same three games at a time. The game played last no longer starts by itself after ten seconds: the list waits until you choose a game.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 
-## v0.1
+## previous changes
 
-- First release: *Galaga '88*, *Pac-Mania*, *Splatterhouse*, *Dragon Spirit*, *Shadowland* and *Dangerous Seed*, from MAME's ROM sets, each in its main versions, with music, sound effects and voices. With more than one game on the SD card, a carousel at the start shows them in alphabetical order, with the title screen of each game; in pico-bootLoader's attract mode it runs on to the game that is about to start.
-- Two players, each with a controller.
-- *Galaga '88*, *Pac-Mania*, *Dragon Spirit* and *Dangerous Seed* are shown upright, or full screen for a monitor turned on its side with the *Tate mode* setting.
-- High scores and the games' own settings are saved on the SD card. The settings menu opens each game's own test menu, where coinage, difficulty and lives are set.
-- The DIP switches can be changed in the settings menu: the stage select of *Splatterhouse*, the alternate sound effects of *Shadowland* and the third life of *Dragon Spirit*. Saving a change restarts the game.
-- *Dragon Spirit* flashes the whole screen with lightning in its opening scene. Because this can be harmful to people with photosensitive epilepsy, the flashes are off by default; the *Lightning* setting turns them on.
-- The games also run from [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader), including its attract mode.
+See [HISTORY.md](https://github.com/PicoPlus-devel/pico-namcos1/blob/main/HISTORY.md)
 
 <a name="downloads___"></a>
 ## Downloads by configuration
