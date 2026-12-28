@@ -984,7 +984,11 @@ static void startDips(int set, int variant)
     }
     testOn = false;
     dipOptions[menuDips] = {"Test menu", "The game's own settings, while On", 2, testNames, 0, testGet, testSet};
-    menuSetEmulatorOptions(dipOptions, menuDips + 1);
+    uint32_t restartRows = 0; // the switches of the board, not the options
+    for (int k = 0; k < menuDips; k++)
+        if (dips[k].port != NS1_DIP_OPTS)
+            restartRows |= 1u << k;
+    menuSetEmulatorOptions(dipOptions, menuDips + 1, restartRows);
     ns1_set_dips(dipPorts);
 }
 
