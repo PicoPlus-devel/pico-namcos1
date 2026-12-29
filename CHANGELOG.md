@@ -24,6 +24,7 @@ An emulator of six games of Namco's System 1 arcade board, Galaga '88, Pac-Mania
 - **Splash screen.** A new splash screen, with a game playing on the arcade cabinet, a short 8-bit tune and a small firework. *Startup tune* in the settings menu turns it off.
 - **Button clicks.** With *Button clicks* in the settings menu, a short click is heard when a button is pressed in the menu. It is off by default.
 - **Loading.** The screen shown while a game loads has a new look.
+- **SD card.** When the board was reset while it read the SD card, the card was sometimes not found until the next reset.
 
 See [Graphical menu](https://github.com/PicoPlus-devel/pico-namcos1#graphical-menu).
 
