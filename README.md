@@ -43,14 +43,29 @@ The emulator can also be started from [pico-bootLoader](https://github.com/PicoP
 
 ## Getting started
 
-1. **Flash the emulator.** Download the `.uf2` for your board from the [Releases](https://github.com/PicoPlus-devel/pico-namcos1/releases) page; the table under [Supported hardware](#supported-hardware) gives the file name for each board. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
+1. **Flash the emulator.** Download the `.uf2` for your board from the [Releases](https://github.com/PicoPlus-devel/pico-namcos1/releases) page; the possible configurations are listed under [Supported hardware](#supported-hardware), with the file name for each board and a link to the wiring instructions. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
 2. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT. The board creates the folders `/roms/arcade/GALAGA88`, `/roms/arcade/PACMANIA`, `/roms/arcade/SPLATTER`, `/roms/arcade/DSPIRIT`, `/roms/arcade/SHADOWLD` and `/roms/arcade/DANGSEED` the first time it starts with the card inserted, and shows which files are missing.
 3. **Copy the ROM sets.** Copy MAME's `galaga88.zip`, `pacmania.zip`, `splatter.zip`, `dspirit.zip`, `shadowld.zip` and `dangseed.zip` into the folder of the same name, with a card reader or through [USB drive mode](#usb-drive-mode) from the screen that reports the missing files. One game is enough. The ROM sets are not part of this project, and holding the rights to them is the user's responsibility; [Game data](#game-data) describes which versions are accepted and how the files are recognised, and how `updateAll`, included in every release, installs the sets from a Windows computer.
-4. **Play.** Insert the card and power on the board. When more than one game is on the card, a carousel shows them in alphabetical order, the title screen of each with its name and version to the right of it and the selected game in colour in the middle: **UP** and **DOWN** move one game, **LEFT** and **RIGHT** three, and **A** or **START** starts the selected one. The carousel opens at the game played last and waits until a game is chosen. When pico-bootLoader's attract mode starts the emulator, the carousel runs on to a randomly chosen game, which blinks and then starts; any button stops it. While a game loads, a screen shows its name and a bar that fills as its files are read; the board then runs the game's own power-on test. Press **SELECT** to insert a coin and **START** to start a game. Quitting a game from the settings menu returns to the carousel.
+4. **Play.** Insert the card and power on the board. When more than one game is on the card, a carousel shows them in alphabetical order, the title screen of each with its name and version to the right of it and the selected game in colour in the middle: **UP** and **DOWN** move one game, **LEFT** and **RIGHT** three, and **A** or **START** starts the selected one, and **SELECT** opens the settings menu. The bottom line shows the buttons with the names they have on the connected controller, such as O on a DualShock 4. With **Pictures in list** turned off in the settings menu, the carousel is a list of names only. The carousel opens at the game played last and waits until a game is chosen. When pico-bootLoader's attract mode starts the emulator, the carousel runs on to a randomly chosen game, which blinks and then starts; any button stops it. While a game loads, a screen shows its name and a bar that fills as its files are read; the board then runs the game's own power-on test. Press **SELECT** to insert a coin and **START** to start a game. Quitting a game from the settings menu returns to the carousel.
 
 ***
 
 ## Screenshots
+
+The [graphical menu](#graphical-menu) of the program:
+
+<table>
+  <tr>
+    <td><img width="250" alt="The splash screen, with an arcade cabinet and the credits" src="docs/screenshots/menu-splash.png" /></td>
+    <td><img width="250" alt="The game list, with the title screens of the games" src="docs/screenshots/menu-list.png" /></td>
+    <td><img width="250" alt="The settings menu over a running game" src="docs/screenshots/menu-settings.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Splash screen</td>
+    <td align="center">Game list</td>
+    <td align="center">Settings over the running game</td>
+  </tr>
+</table>
 
 The games as the emulator draws them. The pictures were captured with the [host test harness](#host-test-harness), which runs the same emulation as the firmware: Splatterhouse's and Shadowland's 288 x 224 picture, and the vertical games upright, as the board shows them with *Tate mode* off. `tools/screenshots.sh` makes them again from your own ROM sets.
 
@@ -140,7 +155,7 @@ By default, zips that are not in the zip folder are downloaded from [ArcadeROMsD
 
 updateAll is maintained in [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader), whose SD-card archive carries it as well. The same installer is also available there as a Python script, `updateAll.py`, for Linux and macOS, and as a PowerShell script, `updateAll.ps1`. The [updateAll README](https://github.com/PicoPlus-devel/pico-bootLoader/blob/main/updateAll/README.md) describes all three and their options.
 
-When no version of any game is complete, the board shows a screen that names the missing files. **SELECT + START** opens the settings menu from that screen; its *USB drive mode* shows the SD card on a computer, so the ROM sets can be copied to it without removing the card. After leaving the menu, the board restarts and looks for the sets again.
+When no version of any game is complete, the board shows a screen that names the missing files. **SELECT** opens the settings menu from that screen; its *USB drive mode* shows the SD card on a computer, so the ROM sets can be copied to it without removing the card. After leaving the menu, the board restarts and looks for the sets again.
 
 ***
 
@@ -205,11 +220,25 @@ The SD card holds the ROM sets, the settings and the games' saved data, and is r
 
 ***
 
+### Graphical menu
+
+<img src="docs/screenshots/menu.png" alt="The splash screen, the game list, the settings over a running game and the list with another game selected">
+
+- The game list, the settings and the messages have the same look, with the colors selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. The settings open in a panel; during a game, the game remains visible around and through it.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Reset Game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board or the game asks for confirmation first.
+- The monitor of the cabinet on the splash screen shows a title screen and a few seconds of the game, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework on its last chord. The game list then opens as a circle from the firework. The tune starts 4 seconds after the video signal, because a monitor needs a few seconds before it shows a picture. Any button closes the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the settings menu. The splash screen is not shown when the emulator is started from pico-bootLoader.
+- With **Pictures in list** in the settings menu, opened from the game list, the title screens in the list are turned on or off.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in the game list or the settings. It is off by default.
+- **System info** in the settings menu shows the version, the board the program was built for, a QR code that links to this repository, and the available space and size of the SD card, the flash memory, the internal SRAM and PSRAM.
+
+***
+
 ## USB drive mode
 
 The SD card can be handed to a computer as an ordinary USB mass storage device, so the ROM sets can be copied onto it without moving the card to a card reader.
 
-Press **SELECT + START** to open the settings menu, select **USB drive mode**, and connect the board's USB port to a computer. The card is unmounted and appears on the computer as a removable drive. Copy or delete files, then eject the drive on the computer: the card is remounted and the game resumes.
+Open the settings menu (**SELECT** in the carousel, **SELECT + START** during a game), select **USB drive mode**, and connect the board's USB port to a computer. The card is unmounted and appears on the computer as a removable drive. Copy or delete files, then eject the drive on the computer: the card is remounted and the game resumes.
 
 **B** also leaves the screen. If no computer has claimed the drive within twenty seconds, it closes by itself. The entry is also available on the screen that reports missing game data; after leaving the menu from that screen, the board restarts and looks for the sets again.
 
@@ -256,7 +285,7 @@ The two layout columns name the buttons as on a SNES controller. On an Xbox pad,
 
 A coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. Each controller's SELECT feeds its own coin slot. While START is held, A switches the frame rate display (in the top left corner of the screen) on or off. Button 1 has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button.
 
-**SELECT + START** opens the settings menu while the game keeps its state. It offers the screen mode (with or without scanlines) and the scanline type, *Tate mode* (the vertical games only), the frame rate display, audio on/off, the button layout, rapid fire on B, the external audio output on boards that have one, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100 and the Olimex RP2040-PICO-PC (a short tune plays while it is selected), the NeoPixel VU meter on the Fruit Jam, *Reset Game*, *Quit game* (back to the carousel, when more than one game is on the card), the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the overscan fix for the menus, the [DIP switches](#dip-switches) of the game and its *Test menu*. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are only applied when **SAVE** is selected.
+**SELECT + START** opens the settings menu while the game keeps its state; in the carousel, **SELECT** alone does. The menu offers the screen mode (with or without scanlines) and the scanline type, *Tate mode* (the vertical games only), the frame rate display, audio on/off, the button layout, rapid fire on B, the external audio output on boards that have one, the volume of the speaker or audio jack on the Fruit Jam, the Feather RP2350 with the TLV320DAC3100 and the Olimex RP2040-PICO-PC (a short tune plays while it is selected), the NeoPixel VU meter on the Fruit Jam, *Reset Game*, *Quit game* (back to the carousel, when more than one game is on the card), the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the [theme, startup tune and button clicks](#graphical-menu) of the menu, *System info*, the overscan fix for the menus, the [DIP switches](#dip-switches) of the game and its *Test menu*. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are saved when the menu is closed, see [Graphical menu](#graphical-menu).
 
 ### Tate mode
 
@@ -264,7 +293,7 @@ The monitors of Galaga '88, Pac-Mania, Dragon Spirit and Dangerous Seed were tur
 
 ### DIP switches
 
-While a game is running, the settings menu also lists the DIP switches that change it. Saving a changed switch restarts the game. **DEFAULT** selects MAME's defaults. The choices are kept per game and version, in `/SAVES/NAMCOS1` on the SD card.
+While a game is running, the settings menu also lists the DIP switches that change it, under a heading of their own. A changed switch restarts the game; the menu asks for confirmation first. **DEFAULT** selects MAME's defaults. The choices are kept per game and version, in `/SAVES/NAMCOS1` on the SD card.
 
 | Game | Setting | Choices |
 | --- | --- | --- |
@@ -275,7 +304,7 @@ While a game is running, the settings menu also lists the DIP switches that chan
 
 *Lightning* is not a switch of the arcade board but a setting of this emulator. It decides whether the flashing lightning of the opening scene is drawn; see the warning at the top of this README. It applies at once, without restarting the game. *Lives* sets the seven switches with which MAME opens Dragon Spirit's third life.
 
-The other settings of the games, such as coinage, difficulty and lives, are not DIP switches on this board: each game keeps them in its EEPROM and changes them in its own test menu. The last row of the settings menu, **Test menu**, is the board's service switch. Set it to *On* and select SAVE, and the game shows its test menu, as with the test switch of the arcade cabinet, worked with the joystick and buttons as its screen describes. Set it to *Off* again and the game restarts with the new settings, which are kept on the SD card. The freeze switch, the switches that make a CPU kick the watchdog in its interrupt, and the automatic data sampling of the location tests are not offered.
+The other settings of the games, such as coinage, difficulty and lives, are not DIP switches on this board: each game keeps them in its EEPROM and changes them in its own test menu. The row **Test menu**, under the same heading, is the board's service switch. Set it to *On* and close the settings, and the game shows its test menu, as with the test switch of the arcade cabinet, worked with the joystick and buttons as its screen describes. Set it to *Off* again and the game restarts with the new settings, which are kept on the SD card. The freeze switch, the switches that make a CPU kick the watchdog in its interrupt, and the automatic data sampling of the location tests are not offered.
 
 ***
 
@@ -301,7 +330,7 @@ tools/mkns1.py /path/to/mame/src/mame/namco/namcos1.cpp namcos1/ns1_gen.h
 tools/m6809fast.py namcos1/cpu/m6809.lst namcos1/cpu
 ```
 
-The built-in screensaver image (`DefaultSS444.c`, `DefaultSS555.c`) is made from Galaga '88's title screen by `tools/mkdefaultss.py`, the screenshots of this README by `tools/screenshots.sh`, and the menu artwork of pico-bootLoader by `tools/mkartwork.py` from the pictures of `tools/capture_footage.sh`; all take the pictures from your own ROM sets through the host harness. The pictures of the game carousel (`carousel_art.c`) are made from each game's title screen by `tools/carousel_frames.sh` with pico_shared's `tools/mkcarousel.py`, also from your own ROM sets. `tools/mkupdateall.py` writes the sets into pico-bootLoader's `updateAll/updateAll.json` from `namcos1/ns1_gen.h`.
+The built-in screensaver image (`DefaultSS444.c`, `DefaultSS555.c`) is made from Galaga '88's title screen by `tools/mkdefaultss.py`, the screenshots of this README by `tools/screenshots.sh`, and the menu artwork of pico-bootLoader by `tools/mkartwork.py` from the pictures of `tools/capture_footage.sh`; all take the pictures from your own ROM sets through the host harness. The pictures of the game carousel (`carousel_art.c`) are made from each game's title screen by `tools/carousel_frames.sh` with pico_shared's `tools/mkcarousel.py`, also from your own ROM sets. The picture of the splash screen (`splash_picture.h`) is made from `assets/SplashPicture.png` with pico_shared's `tools/mkpicture8.py`; its cabinet shows the picture of Galaga '88 from the carousel. The moving picture on the cabinet's monitor is made by the same tool from frames of Galaga '88, captured with the host harness. `tools/mkupdateall.py` writes the sets into pico-bootLoader's `updateAll/updateAll.json` from `namcos1/ns1_gen.h`.
 
 ### Host test harness
 

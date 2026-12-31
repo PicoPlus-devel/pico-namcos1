@@ -19,7 +19,7 @@
 
 const ns1_set_info_t ns1_sets[NS1_SET_COUNT] = {NS1_GEN_SETS};
 
-#define DIP_HELP(text) text ". Saving restarts game"
+#define DIP_HELP(text) text ". Restarts the game"
 #define DIP(label, text, mask, names, values) {label, DIP_HELP(text), NS1_DIP_DSW, mask, N(values), names, values}
 
 static const char *const off_on_names[] = {"Off", "On"};
